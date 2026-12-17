@@ -1,0 +1,1200 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RYMAE — Neon Anime Creative Universe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'near-black-violet': '#100923',
+            'deep-purple': '#210B45',
+            'electric-violet': '#A500FF',
+            'acid-lime': '#A6FF35',
+            'neon-pink': '#FF388B',
+            'electric-cyan': '#20DDF5',
+            'comic-white': '#FFF9F0',
+            'ink-black': '#090514',
+            'violet-tint': '#E9CCFF',
+          },
+          fontFamily: {
+            display: ['"Syne"', 'sans-serif'],
+            headline: ['"Syne"', 'sans-serif'],
+            body: ['"Montserrat"', 'sans-serif'],
+            label: ['"Space Mono"', 'monospace'],
+          },
+          fontSize: {
+            'hero-xl': ['74px', { lineHeight: '70px', letterSpacing: '-2.5px', fontWeight: '800' }],
+            'hero-xl-mobile': ['38px', { lineHeight: '38px', letterSpacing: '-1.2px', fontWeight: '800' }],
+            'display-lg': ['48px', { lineHeight: '48px', letterSpacing: '-1.5px', fontWeight: '800' }],
+            'display-lg-mobile': ['28px', { lineHeight: '30px', letterSpacing: '-0.75px', fontWeight: '800' }],
+            'headline-lg': ['34px', { lineHeight: '38px', letterSpacing: '-1px', fontWeight: '800' }],
+            'headline-lg-mobile': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '800' }],
+            'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+            'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+            'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '700' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '700' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&amp;family=Montserrat:ital,wght@0,500;0,700;1,700;1,800&amp;family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Neon Comic Textures */
+    .halftone-neon {
+      background-image: radial-gradient(rgba(165, 0, 255, 0.25) 1.5px, transparent 1.5px);
+      background-size: 12px 12px;
+    }
+    .halftone-dark {
+      background-image: radial-gradient(rgba(9, 5, 20, 0.28) 1.8px, transparent 1.8px);
+      background-size: 9px 9px;
+    }
+    .halftone-light {
+      background-image: radial-gradient(rgba(255, 249, 240, 0.16) 1.5px, transparent 1.5px);
+      background-size: 10px 10px;
+    }
+    .cyber-grid {
+      background-image:
+        linear-gradient(to right, rgba(165, 0, 255, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(165, 0, 255, 0.12) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Strategic Neon & Hard Comic Shadows */
+    .comic-shadow-lime { box-shadow: 6px 6px 0px #A6FF35; }
+    .comic-shadow-violet { box-shadow: 8px 8px 0px #A500FF; }
+    .comic-shadow-pink { box-shadow: 7px 7px 0px #FF388B; }
+    .comic-shadow-ink { box-shadow: 6px 6px 0px #090514; }
+    .comic-shadow-ink-lg { box-shadow: 10px 10px 0px #090514; }
+
+    /* Strategic Mascot Glow + Shadow */
+    .mascot-aura {
+      filter: drop-shadow(0 0 28px rgba(166, 255, 53, 0.5)) drop-shadow(12px 12px 0px #A500FF);
+    }
+    .hero-slash-cut {
+      clip-path: polygon(8% 0%, 100% 2%, 93% 100%, 0% 95%);
+    }
+    .manga-speed-bg {
+      background-image: repeating-linear-gradient(
+        -18deg,
+        transparent,
+        transparent 22px,
+        rgba(166, 255, 53, 0.05) 22px,
+        rgba(166, 255, 53, 0.05) 24px
+      );
+    }
+
+    /* Kinetic Marquee Tape */
+    @keyframes tickerSlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-ticker {
+      display: flex;
+      width: max-content;
+      animation: tickerSlide 22s linear infinite;
+    }
+
+    /* Subtle Mascot Floating */
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(0.6deg); }
+    }
+    .animate-hero-float {
+      animation: heroFloat 5.2s ease-in-out infinite;
+    }
+
+    /* Subtle Hero Background Gradient Drift */
+    @keyframes bgPulse {
+      0%, 100% { opacity: 0.75; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+    .hero-ambient {
+      animation: bgPulse 8s ease-in-out infinite;
+    }
+
+    /* Speech Bubble Tails */
+    .bubble-tail-pink::after {
+      content: "";
+      position: absolute;
+      bottom: -18px;
+      left: 36px;
+      width: 0;
+      height: 0;
+      border-left: 14px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 18px solid #090514;
+    }
+
+    /* Asymmetric Comic Panels on Desktop */
+    @media (min-width: 1024px) {
+      .comic-poly-tl { clip-path: polygon(0 0, 88% 0, 100% 100%, 0 96%); }
+      .comic-poly-tr { clip-path: polygon(0 0, 100% 0, 100% 96%, 10% 100%); }
+      .comic-poly-ml { clip-path: polygon(0 0, 100% 4%, 86% 100%, 0 100%); }
+      .comic-poly-mr { clip-path: polygon(6% 0, 100% 5%, 100% 100%, 0 100%); }
+      .comic-poly-bl { clip-path: polygon(0 0, 100% 0, 97% 100%, 0 100%); }
+      .comic-poly-br { clip-path: polygon(3% 0, 100% 0, 100% 100%, 0 100%); }
+
+      .discipline-shell {
+        transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1), filter 0.25s ease;
+      }
+      .discipline-shell:hover {
+        transform: translate(-4px, -7px) rotate(-0.5deg);
+        filter: drop-shadow(10px 10px 0px #A6FF35);
+      }
+      .discipline-shell:hover .panel-art {
+        transform: scale(1.07) translateY(-5px) rotate(1deg);
+      }
+    }
+
+    /* Specs Specular Shine & Twinkle */
+    @keyframes specsSweep {
+      0%, 60% { transform: translateX(-160%) rotate(25deg); opacity: 0; }
+      70% { opacity: 0.9; }
+      88% { transform: translateX(180%) rotate(25deg); opacity: 0.85; }
+      100% { transform: translateX(200%) rotate(25deg); opacity: 0; }
+    }
+    @keyframes specsTwinkle {
+      0%, 65%, 100% { transform: scale(0.2) rotate(0deg); opacity: 0; }
+      76% { transform: scale(1.15) rotate(20deg); opacity: 1; }
+      86% { transform: scale(0.7) rotate(45deg); opacity: 0.8; }
+    }
+    .specs-lens-glint::after {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.08) 32%,
+        rgba(255, 255, 255, 0.78) 50%,
+        rgba(166, 255, 53, 0.45) 58%,
+        transparent 75%
+      );
+      animation: specsSweep 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .specs-sparkle {
+      animation: specsTwinkle 4.2s ease-in-out infinite;
+    }
+
+    /* Lively Comic Bubble & Starburst Idle Motion */
+    @keyframes bubbleBob {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-5px) rotate(-0.5deg); }
+    }
+    .animate-bubble-bob {
+      animation: bubbleBob 3.8s ease-in-out infinite;
+    }
+    @keyframes starPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.12) rotate(8deg); }
+    }
+    .animate-star-pulse {
+      animation: starPulse 4.5s ease-in-out infinite;
+    }
+
+    /* Comic Left-to-Right & Alternating Panel Reveals */
+    @keyframes comicSlideLTR {
+      0% { opacity: 0; transform: translateX(-68px) skewX(-4deg); }
+      70% { opacity: 1; transform: translateX(6px) skewX(0.5deg); }
+      100% { opacity: 1; transform: translateX(0) skewX(0); }
+    }
+    @keyframes comicSlashLeft {
+      0% { opacity: 0; transform: translateX(-56px) skewX(-3deg); }
+      100% { opacity: 1; transform: translateX(0) skewX(0); }
+    }
+    @keyframes comicSlashRight {
+      0% { opacity: 0; transform: translateX(56px) skewX(3deg); }
+      100% { opacity: 1; transform: translateX(0) skewX(0); }
+    }
+    @keyframes comicZoomBurst {
+      0% { opacity: 0; transform: translateX(-40px) scale(0.92) rotate(-1.5deg); }
+      70% { opacity: 1; transform: translateX(4px) scale(1.02) rotate(0.4deg); }
+      100% { opacity: 1; transform: translateX(0) scale(1) rotate(0); }
+    }
+    @keyframes comicDropSlam {
+      0% { opacity: 0; transform: translateX(-48px) translateY(-18px) scale(1.02); }
+      100% { opacity: 1; transform: translateX(0) translateY(0) scale(1); }
+    }
+    @keyframes comicFlipUp {
+      0% { opacity: 0; transform: translateX(-48px) translateY(24px) rotate(1.2deg); }
+      100% { opacity: 1; transform: translateX(0) translateY(0) rotate(0); }
+    }
+
+    .has-reveal-init .comic-panel-wrap:not(.is-inview) {
+      opacity: 0;
+    }
+    .comic-panel-wrap.is-inview[data-comic-reveal="slide-ltr"] { animation: comicSlideLTR 0.58s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .comic-panel-wrap.is-inview[data-comic-reveal="slash-left"] { animation: comicSlashLeft 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .comic-panel-wrap.is-inview[data-comic-reveal="slash-right"] { animation: comicSlashRight 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .comic-panel-wrap.is-inview[data-comic-reveal="zoom-burst"] { animation: comicZoomBurst 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+    .comic-panel-wrap.is-inview[data-comic-reveal="drop-slam"] { animation: comicDropSlam 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .comic-panel-wrap.is-inview[data-comic-reveal="flip-up"] { animation: comicFlipUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+    /* Kinetic Work Showcase Hover States */
+    .work-card {
+      transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.25s cubic-bezier(0.2, 0, 0, 1);
+    }
+    .work-card:hover,
+    .work-card:focus-visible {
+      transform: translate(-4px, -6px) rotate(-0.5deg);
+    }
+    .work-card .work-img {
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+    }
+    .work-card:hover .work-img,
+    .work-card:focus-visible .work-img {
+      transform: scale(1.08) rotate(1deg);
+    }
+    .work-card .work-cta {
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .work-card:hover .work-cta,
+    .work-card:focus-visible .work-cta {
+      transform: translateX(4px);
+    }
+
+    /* Animated Arterial Flow Path */
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -48; }
+    }
+    .arterial-line {
+      stroke-dasharray: 12 12;
+      animation: dashFlow 1.6s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-hero-float, .animate-bubble-bob, .animate-star-pulse, .hero-ambient, .arterial-line, .comic-panel-wrap, .specs-lens-glint::after, .specs-sparkle {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-near-black-violet text-comic-white font-body overflow-x-hidden selection:bg-acid-lime selection:text-ink-black">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- =========================================================
+         01. MINIMAL FUTURISTIC EDITORIAL NAVIGATION
+    ========================================================== -->
+    <header class="sticky top-0 z-50 px-4 lg:px-8 pt-3 pb-2 pointer-events-none">
+      <nav aria-label="Primary Navigation" class="pointer-events-auto max-w-[1440px] mx-auto bg-near-black-violet/95 border-2 border-electric-violet px-4 lg:px-6 py-3 flex items-center justify-between gap-4 comic-shadow-ink">
+        <!-- LEFT: RYMAE wordmark + Abstract Illustrated R Emblem -->
+        <a href="#hero" class="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acid-lime">
+          <span class="font-display text-headline-md tracking-tight uppercase leading-none text-comic-white">RYMAE</span>
+          <svg width="36" height="36" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0 transition-transform duration-150 group-hover:rotate-6">
+            <polygon points="4,2 42,6 38,42 2,38" fill="#A500FF" stroke="#A6FF35" stroke-width="2.5"></polygon>
+            <path d="M13 32V11H24.5C28.5 11 31 13.4 31 17C31 19.8 29.4 21.8 26.6 22.6L32.5 32H26.2L21.2 23.4H18V32H13ZM18 19H23.6C25 19 26 18.2 26 17C26 15.8 25 15 23.6 15H18V19Z" fill="#FFF9F0"></path>
+            <polygon points="35,4 37,8 41,9 37,11 38,15 35,12.5 32,15 33,11 29,9 33,8" fill="#A6FF35"></polygon>
+          </svg>
+        </a>
+
+        <!-- CENTRE: Minimal Editorial Links -->
+        <ul class="hidden lg:flex items-center gap-8">
+          <li><a href="#studio" class="font-label text-label-lg uppercase text-comic-white hover:text-acid-lime transition-colors">STUDIO</a></li>
+          <li><a href="#disciplines" class="font-label text-label-lg uppercase text-comic-white hover:text-acid-lime transition-colors">DISCIPLINES</a></li>
+          <li><a href="#experiments" class="font-label text-label-lg uppercase text-comic-white hover:text-acid-lime transition-colors">EXPERIMENTS</a></li>
+          <li><a href="#contact" class="font-label text-label-lg uppercase text-comic-white hover:text-acid-lime transition-colors">CONTACT</a></li>
+        </ul>
+
+        <!-- RIGHT: Bright Acid-Lime CTA + Mobile Drawer Trigger -->
+        <div class="flex items-center gap-3">
+          <a href="#contact" class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap px-2.5 sm:px-5 py-2 sm:py-2.5 bg-acid-lime text-ink-black border-2 border-ink-black font-label text-label-sm sm:text-label-lg uppercase tracking-wider comic-shadow-violet transition-transform duration-150 hover:-translate-y-0.5 hover:rotate-1 active:translate-y-0.5">
+            <span>LET&#39;S COLLABORATE ↗</span>
+          </a>
+          <button id="mobile-nav-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 bg-deep-purple text-acid-lime border-2 border-acid-lime">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- =========================================================
+           02. HERO SECTION — NEON ANIME CREATIVE UNIVERSE
+      ========================================================== -->
+      <section id="hero" class="relative min-h-screen bg-near-black-violet overflow-x-clip pt-6 pb-16 lg:pb-24 px-4 lg:px-8 flex flex-col justify-between">
+        <!-- Subtle Cyber Grid + Halftone + Ambient Violet Glow -->
+        <div class="absolute inset-0 cyber-grid pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute inset-0 halftone-neon pointer-events-none" aria-hidden="true"></div>
+        <div class="hero-ambient absolute -top-24 -left-24 w-[480px] h-[480px] rounded-full bg-electric-violet/25 blur-3xl pointer-events-none" aria-hidden="true"></div>
+        <div class="hero-ambient absolute bottom-0 right-0 w-[520px] h-[520px] rounded-full bg-neon-pink/15 blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+        <!-- Art-Directed Floating Graphic Symbols (Stars, Motion Lines, Japanese Editorial Marks) -->
+        <svg class="hidden lg:block absolute top-24 left-[46%] w-12 h-12 text-acid-lime pointer-events-none animate-star-pulse" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 2L28.5 19.5L46 24L28.5 28.5L24 46L19.5 28.5L2 24L19.5 19.5L24 2Z" fill="#A6FF35" stroke="#090514" stroke-width="2"></path>
+        </svg>
+        <svg class="hidden lg:block absolute bottom-28 left-[42%] w-16 h-16 pointer-events-none animate-star-pulse" style="animation-delay: 1.4s;" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <polygon points="32,4 39,22 58,18 44,32 58,46 39,42 32,60 25,42 6,46 20,32 6,18 25,22" fill="#FF388B" stroke="#090514" stroke-width="2.5"></polygon>
+        </svg>
+
+        <div class="max-w-[1440px] mx-auto w-full relative z-10 flex-1 flex flex-col justify-center">
+          <!-- Top Technical Metadata Strip (Borderless Editorial Tags) -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+            <div class="inline-flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 bg-acid-lime inline-block rotate-45"></span>
+              <span class="font-label text-label-sm uppercase text-acid-lime tracking-widest">RYMAE® — THE ARTERIAL CREATIVE SYSTEM.</span>
+            </div>
+            <div class="inline-flex items-center gap-2">
+              <span class="font-label text-label-sm uppercase text-comic-white/80">RYMAE UNIVERSE — ISSUE 001.</span>
+              <span class="font-label text-label-sm text-neon-pink">電脳創造</span>
+            </div>
+          </div>
+
+          <!-- Hero Main Composition: Left Editorial Typography / Right Organic Cutout Character -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+
+            <!-- LEFT: Enormous Editorial Headline + Unboxed Copy + Comic Buttons -->
+            <div id="hero-headline-col" class="lg:col-span-6 xl:col-span-7 flex flex-col gap-7 relative z-20 transition-transform duration-150">
+              <div class="inline-flex items-center gap-2 self-start">
+                <span class="font-label text-label-sm uppercase text-electric-cyan tracking-widest">// NOT ANOTHER AGENCY. A DIFFERENT PERSPECTIVE.</span>
+              </div>
+
+              <h1 class="font-display text-hero-xl-mobile sm:text-hero-xl uppercase tracking-tight text-comic-white text-balance">
+                WE MAKE
+                <span class="text-acid-lime block sm:inline">BUSINESS</span>
+                <span class="inline-block bg-electric-violet text-comic-white px-3 py-1 border-4 border-ink-black comic-shadow-lime -rotate-1 mt-1">UNBORING.</span>
+              </h1>
+
+              <div class="border-l-4 border-acid-lime pl-5 max-w-xl">
+                <p class="font-body text-body-lg text-comic-white text-pretty">
+                  We make businesses smarter, more distinctive and ready for what&#39;s next.<br class="hidden sm:inline">
+                  <span class="text-violet-tint">Practical AI systems, kiosks, websites, chatbots, brand reinvention &amp; sustainable packaging.</span>
+                </p>
+              </div>
+
+              <!-- Interactive Hero Buttons -->
+              <div class="flex flex-wrap items-center gap-5 pt-2">
+                <a href="#disciplines" class="inline-flex items-center justify-center gap-2 px-7 py-4 bg-acid-lime text-ink-black border-4 border-ink-black font-label text-label-lg uppercase tracking-wider comic-shadow-violet transition-transform duration-150 hover:-translate-x-1 hover:-translate-y-1 hover:rotate-1 hover:ring-2 hover:ring-acid-lime active:translate-x-1 active:translate-y-1">
+                  <span>EXPLORE OUR 6 SERVICES ↗</span>
+                </a>
+                <a href="#studio" class="inline-flex items-center justify-center gap-2 px-7 py-4 bg-deep-purple text-comic-white border-4 border-electric-violet font-label text-label-lg uppercase tracking-wider comic-shadow-pink transition-transform duration-150 hover:-translate-x-1 hover:-translate-y-1 hover:-rotate-1 hover:border-acid-lime active:translate-x-1 active:translate-y-1">
+                  <span>SEE THE STORY ↓</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- RIGHT: Character Cutout Blended Directly Into Hero + Shining Specs -->
+            <div id="hero-character-col" class="lg:col-span-6 xl:col-span-5 relative flex flex-col items-center lg:items-end z-30 lg:-mb-20 transition-transform duration-150">
+              <!-- Speech Bubble Annotation -->
+              <div class="relative z-40 self-start lg:self-start lg:ml-4 -mb-4 bg-neon-pink text-ink-black border-4 border-ink-black px-5 py-3 comic-shadow-lime bubble-tail-pink max-w-xs animate-bubble-bob">
+                <p class="font-display text-headline-md uppercase leading-tight">
+                  &#34;READY TO REWRITE THE RULES?&#34;
+                </p>
+              </div>
+
+              <!-- Character Art Cutout Blended Directly Into Hero (No Compartment, Silhouette Shadow + Specs Shine) -->
+              <div class="relative w-full max-w-[430px] lg:max-w-[500px] animate-hero-float">
+                <div class="relative w-full aspect-[3/4]">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDzLyAAk9D06w_PHhheXzNg9la0Ug-MwY5byVmAla5HqCex-EKN_JKMagFKIyAMPcOHH1DMRegdO2bjE2jNlUvfeK2ZQ-kzsWr1CFdorO7tiH7sFedpo9EUxH6n-ytu2t7qDaZdy0Y60EJ7WIrPQOZj9jzK6i-1_QfnNSbXlI9fTAXnkPWxl-WgRMLHN37PqvCTrMhau32-GZJ1KiPzuKzyR1zxyJ4td8VJtgLr9kktz3pynucCsqBzdfjrOxdFBSidEA" alt="RYMAE original hero character — anime woman with wavy silver-lavender hair, round pink-and-lime tinted glasses, and techwear jacket over a magenta turtleneck" class="relative w-full h-full object-contain object-bottom" style="filter: drop-shadow(10px 10px 0px #A6FF35) drop-shadow(0px 22px 32px rgba(9, 5, 20, 0.9));" data-stitch-original-src="df2527da95101b52===../../images/neon_hero_glasses_cutout.png">
+                  <!-- Left & Right Specular Glint Over Her Round Glasses -->
+                  <div class="specs-lens-glint absolute rounded-full overflow-hidden pointer-events-none mix-blend-screen" style="top: 39%; left: 22.5%; width: 17.5%; height: 13.5%;" aria-hidden="true"></div>
+                  <div class="specs-lens-glint absolute rounded-full overflow-hidden pointer-events-none mix-blend-screen" style="top: 35.5%; left: 45.5%; width: 19%; height: 14.5%; animation-delay: 0.14s;" aria-hidden="true"></div>
+                  <!-- Tiny 4-Point Comic Sparkle on Right Lens Rim -->
+                  <svg class="specs-sparkle absolute pointer-events-none w-7 h-7" style="top: 33.5%; left: 60%;" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <path d="M16 1L18.8 13.2L31 16L18.8 18.8L16 31L13.2 18.8L1 16L13.2 13.2L16 1Z" fill="#FFF9F0"></path>
+                  </svg>
+                </div>
+
+                <!-- Floating Sticker Annotation -->
+                <div class="mt-4 lg:mt-0 lg:absolute lg:bottom-6 lg:-left-8 bg-comic-white text-ink-black border-4 border-ink-black px-4 py-2 comic-shadow-pink rotate-2 inline-block">
+                  <span class="font-label text-label-sm uppercase tracking-wider">PRACTICAL AI. BRANDS. PACKAGING. WEB.</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Bottom-Left Scroll Indicator -->
+        <div class="max-w-[1440px] mx-auto w-full relative z-20 pt-10 lg:pt-6 flex items-center justify-between">
+          <a href="#studio" class="inline-flex items-center gap-3 font-label text-label-sm uppercase text-acid-lime hover:text-comic-white transition-colors">
+            <span class="border-b-2 border-acid-lime pb-0.5">SCROLL TO EXPLORE ↓</span>
+            <span class="hidden sm:inline text-violet-tint">// CHAPTER 01 NEXT</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- KINETIC MARQUEE TICKER TAPE -->
+      <div class="relative z-30 -my-3 bg-acid-lime text-ink-black border-y-4 border-ink-black py-3 overflow-hidden -rotate-1">
+        <div class="animate-ticker flex items-center gap-8 whitespace-nowrap font-display text-headline-md uppercase tracking-wider">
+          <span>RYMAE® BUSINESS MODERNISATION</span>
+          <span class="text-electric-violet">★</span>
+          <span>NEXUS × NODE × RE:FORM × FORME × FRAME × DIALOGUE</span>
+          <span class="text-ink-black">⚡</span>
+          <span>SMARTER, MORE DISTINCTIVE &amp; READY FOR WHAT&#39;S NEXT</span>
+          <span class="text-electric-violet">★</span>
+          <span>PRACTICAL AI &amp; CREATIVE TECHNOLOGY</span>
+          <span class="text-ink-black">⚡</span>
+          <span>RYMAE® BUSINESS MODERNISATION</span>
+          <span class="text-electric-violet">★</span>
+          <span>NEXUS × NODE × RE:FORM × FORME × FRAME × DIALOGUE</span>
+          <span class="text-ink-black">⚡</span>
+          <span>SMARTER, MORE DISTINCTIVE &amp; READY FOR WHAT&#39;S NEXT</span>
+          <span class="text-electric-violet">★</span>
+          <span>PRACTICAL AI &amp; CREATIVE TECHNOLOGY</span>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           03. GRAPHIC NOVEL TRANSITION + STUDIO NARRATIVE (#studio)
+      ========================================================== -->
+      <section id="studio" class="relative bg-deep-purple text-comic-white manga-speed-bg py-20 lg:py-28 px-4 lg:px-8 border-b-4 border-ink-black overflow-x-clip">
+        <div class="max-w-[1440px] mx-auto relative z-10">
+
+          <!-- Unboxed Graphic Novel Chapter Header -->
+          <div class="max-w-4xl mb-14 lg:mb-20">
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+              <span class="font-label text-label-sm uppercase bg-acid-lime text-ink-black px-3 py-1 border-2 border-ink-black -rotate-1">CHAPTER 01 — THE PLOT TWIST</span>
+              <span class="font-label text-label-sm uppercase text-electric-cyan tracking-widest">// PAGE 02: BREAKING THE FRAME</span>
+            </div>
+            <h2 class="font-display text-display-lg-mobile sm:text-display-lg uppercase text-comic-white text-balance">
+              EVERY BUSINESS HAS A STORY.
+              <span class="text-acid-lime block sm:inline">WE HELP MODERNISE IT.</span>
+            </h2>
+          </div>
+
+          <!-- Lively Overlapping 3-Beat Manga Spread -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+            <!-- BEAT 01: LEGACY NOISE (Tilted Scene + CRASH! Starburst + Speech Bubble) -->
+            <article class="lg:col-span-6 relative comic-panel-wrap" data-comic-reveal="slash-left">
+              <div class="relative -rotate-1 transition-transform duration-300 hover:rotate-0">
+                <!-- CRASH! Starburst SVG -->
+                <div class="absolute -top-6 -left-3 sm:-left-6 z-30 w-24 h-24 flex items-center justify-center -rotate-12 pointer-events-none">
+                  <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[4px_4px_0px_#090514]" aria-hidden="true">
+                    <polygon points="50,2 61,28 89,14 75,40 98,55 72,66 84,92 56,79 44,98 35,72 6,82 22,56 2,40 28,32 16,6 42,24" fill="#FF388B" stroke="#090514" stroke-width="4"></polygon>
+                  </svg>
+                  <span class="absolute font-display text-title-lg uppercase text-ink-black bg-neon-pink px-1 rotate-6">CRASH!</span>
+                </div>
+
+                <div class="border-4 border-ink-black comic-shadow-pink overflow-hidden bg-near-black-violet">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBFtd6-kuqRnU35FmtpLIVZf-6ri3kh9W_kEUG0GkmmrROd8fvnAEtMLvFY72BKdJqk_1BFXyDrOGQWMmjZBWahMX8AEr08HnBLmmTCwIqRrWV6rohDoVK47eLqkJxJUC3-hPkxAOET7QVIeaNNZuDfwhkQ41hcqQOGblp3X7ylpmpztlyHXsHbPEMVUBoWrjhRv_YpXiwoFvfaZhSF1cicXNvsyyi2NmO8RtcPULlhfhrFHbt2DeKIBvyjdfE" alt="Bewildered executive tangled in neon pink cables and retro monitors" class="w-full aspect-video object-cover" data-stitch-original-src="21a1a5dbd299dfca===../../images/story_panel1_legacy.jpg">
+                </div>
+
+                <!-- Overlapping Comic Speech Bubble -->
+                <div class="relative z-20 -mt-10 ml-4 sm:ml-8 mr-2 bg-comic-white text-ink-black border-4 border-ink-black p-5 comic-shadow-lime rotate-1">
+                  <span class="font-label text-label-sm uppercase text-electric-violet block mb-1">BEAT 01 // LEGACY NOISE</span>
+                  <h3 class="font-display text-headline-md uppercase mb-1">&#34;THE WORLD CHANGED.&#34;</h3>
+                  <p class="font-body text-body-md">Manual workflows, outdated websites, generic packaging, and unanswered customer messages slow down great businesses.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- BEAT 02: THE SHIFT (Overlapping Right + SHIFT! Starburst) -->
+            <article class="lg:col-span-6 relative lg:mt-14 comic-panel-wrap" data-comic-reveal="slash-right">
+              <div class="relative rotate-1 transition-transform duration-300 hover:rotate-0">
+                <!-- SHIFT! Starburst SVG -->
+                <div class="absolute -top-6 -right-2 sm:-right-5 z-30 w-24 h-24 flex items-center justify-center rotate-12 pointer-events-none">
+                  <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[4px_4px_0px_#090514]" aria-hidden="true">
+                    <polygon points="50,2 61,28 89,14 75,40 98,55 72,66 84,92 56,79 44,98 35,72 6,82 22,56 2,40 28,32 16,6 42,24" fill="#20DDF5" stroke="#090514" stroke-width="4"></polygon>
+                  </svg>
+                  <span class="absolute font-display text-title-lg uppercase text-ink-black bg-electric-cyan px-1 -rotate-6">SHIFT!</span>
+                </div>
+
+                <div class="border-4 border-ink-black comic-shadow-violet overflow-hidden bg-near-black-violet">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrC8BlNBHn6Cp_hPyt5OML8teFdCkIhQie2oAl2PfoTJ8b3zG3p7Wsp6DIVAubr1PUXLx-rFAKmq14Gv9PlQXwAAm3mXmGyeQ18iQ0IcYnsMAXb0IMnUN89VnxHROBane5svL3BIyxWbAP3ySZZ8fag2gHOp8YtBE7Ac8Y7M2dZmcWNZEiNXtOP8rAsahKw_iIxfMFaNIDJdL0qYNeHINtvPTJarXoEINjVPTp1O1khFa3HqRDA2qgv-CduVjh8hSmU" alt="Anime creative founder leaping into a modern studio" class="w-full aspect-video object-cover" data-stitch-original-src="2eeb54035d5d6cbf===../../images/story_panel2_awakening.jpg">
+                </div>
+
+                <!-- Unboxed Editorial Caption with Neon Left Accent -->
+                <div class="relative z-20 mt-5 border-l-4 border-electric-cyan pl-5">
+                  <span class="font-label text-label-sm uppercase text-electric-cyan block mb-1">BEAT 02 // THE MODERN STANDARD</span>
+                  <h3 class="font-display text-headline-md uppercase text-comic-white mb-1">&#34;CUSTOMERS EXPECT SPEED &amp; CHARACTER.&#34;</h3>
+                  <p class="font-body text-body-md text-violet-tint">Sharp brand identity, sustainable packaging, fast websites, smart kiosks, and helpful AI—working together seamlessly.</p>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- BEAT 03: ENTER RYMAE (Full-Spread Breakout Character + Diagonal Burst) -->
+          <div class="mt-16 lg:mt-24 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center comic-panel-wrap" data-comic-reveal="zoom-burst">
+            <div class="lg:col-span-5 relative flex justify-center">
+              <!-- Diagonal Acid Lime Burst Behind Character -->
+              <div class="absolute inset-4 bg-acid-lime -rotate-3 border-4 border-ink-black comic-shadow-pink pointer-events-none" aria-hidden="true"></div>
+              <div class="relative w-72 sm:w-80 aspect-square hero-slash-cut overflow-hidden border-4 border-ink-black bg-deep-purple z-10">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcQm0a5xEgqacS-P2a7xQF69NymUGtx4Oa5oM3EWF26-YzOuyNDsy3hGz0v9suJ29rRCxEVuoxceQICq5a7XcZCvtI8i7F4rRT3nkbnBtSan80r2FeHBvJSkJWLpMvK8RwCmHyS-08ymISUXixyQrVOi7Lcst-Q8_4mQ0s7WpRUrLQ6mTBaaZWqqxJv3JS8S5fukYnDJ5oERdiHmfgifQFH_PbPYIPmp1L_hEnyoY_QOj6LAQfgcoc0_T19pA" alt="RYMAE streetwear mascot pointing forward" class="w-full h-full object-cover object-top" data-stitch-original-src="3fb6421076121ebf===../../images/story_panel3_mascot.jpg">
+              </div>
+            </div>
+            <div class="lg:col-span-7 flex flex-col gap-5">
+              <span class="self-start font-label text-label-sm uppercase bg-neon-pink text-ink-black px-3 py-1 border-2 border-ink-black">BEAT 03 // ENTER RYMAE</span>
+              <h3 class="font-display text-display-lg-mobile sm:text-display-lg uppercase text-acid-lime leading-none">
+                &#34;WE MAKE BUSINESSES SMARTER &amp; READY FOR WHAT&#39;S NEXT.&#34;
+              </h3>
+              <p class="font-body text-body-lg text-comic-white max-w-2xl">
+                No empty buzzwords. We build practical multi-agent AI, interactive kiosks, brand systems, eco-packaging, websites, and chatbots that actually ship.
+              </p>
+              <div class="pt-1">
+                <a href="#disciplines" class="inline-flex items-center gap-2 px-6 py-3.5 bg-acid-lime text-ink-black border-4 border-ink-black font-label text-label-lg uppercase comic-shadow-pink transition-transform duration-150 hover:-translate-y-0.5">
+                  <span>SEE ALL SIX SERVICES →</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- =========================================================
+           04. SIX SERVICES — IRREGULAR COMIC-BOOK COMPOSITION
+      ========================================================== -->
+      <section id="disciplines" class="bg-comic-white text-ink-black py-16 lg:py-20 px-4 lg:px-8 border-b-4 border-ink-black">
+        <div class="max-w-[1440px] mx-auto">
+          <!-- Section Header -->
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 px-2">
+            <div>
+              <span class="inline-block font-label text-label-sm uppercase bg-ink-black text-acid-lime px-3 py-1 mb-2">CHAPTER 02 // SIX PRACTICAL CAPABILITIES</span>
+              <h2 class="font-display text-display-lg-mobile sm:text-display-lg uppercase text-ink-black">WHAT WE ACTUALLY BUILD.</h2>
+            </div>
+            <p class="font-body text-body-md text-ink-black max-w-md border-l-4 border-electric-violet pl-4">Six focused services—combining practical AI, creative identity, packaging, kiosks, and web engineering.</p>
+          </div>
+
+          <div class="bg-comic-white p-2 sm:p-4 flex flex-col gap-5">
+
+            <!-- ROW 1: 01 NEXUS + 02 NODE -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+              <!-- 01 NEXUS -->
+              <div class="lg:col-span-7 comic-panel-wrap" data-comic-reveal="slash-left">
+                <div role="button" tabindex="0" data-discipline="nexus" class="discipline-shell bg-ink-black p-[4px] lg:comic-poly-tl h-full cursor-pointer">
+                  <div class="bg-electric-cyan lg:comic-poly-tl h-full relative overflow-hidden p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center min-h-[420px]">
+                    <div class="halftone-dark absolute inset-0 opacity-20 pointer-events-none"></div>
+                    <div class="sm:col-span-7 relative z-10 flex flex-col justify-between gap-3">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-label text-label-sm uppercase bg-ink-black text-acid-lime px-2.5 py-1">01 — NEXUS</span>
+                        <span class="font-label text-label-sm uppercase bg-comic-white text-ink-black px-2 py-1 border-2 border-ink-black">MULTI-AGENT AI SYSTEMS</span>
+                      </div>
+                      <h3 class="font-display text-headline-lg-mobile sm:text-headline-md uppercase text-ink-black">SPECIALISED AGENTS THAT WORK TOGETHER.</h3>
+                      <p class="font-body text-body-md text-ink-black border-l-4 border-ink-black pl-3.5">Collaborating AI agents for operations, research, customer support, sales workflows, and automation.</p>
+                      <div class="bg-comic-white border-2 border-ink-black px-3.5 py-2 comic-shadow-ink -rotate-1 self-start">
+                        <span class="font-label text-label-sm text-ink-black block">&#34;Ops, Research &amp; Sales agents triaging leads and syncing your CRM automatically.&#34;</span>
+                      </div>
+                    </div>
+                    <div class="sm:col-span-5 relative z-10 flex flex-col items-end gap-3">
+                      <div class="w-full h-52 border-4 border-ink-black comic-shadow-ink overflow-hidden rotate-1 bg-near-black-violet">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD02bbaGxq2iFhe_ZGkNa_-aqrVnP1siUBMPPjo9HI5pG22mOxdoBBWhqLODqFscXqxn32qqBndtCNNxbXaYQhf-cwRPCbsVhEPbNaiYIfmNDx5zjUBReu4-nt5EEz1KB4Abaf0YHnwiLvNpwgUaSPhE4yiw78dQHAM1uoQDsGIXwplF9sUfIG57k2vWQoRVmj-T3HV7M8OQZRTfv03Gfg3_rAHuW8cN8JlzHtEc6uqP0rHE2SQ8g" alt="NEXUS multi-agent AI systems manga illustration" class="panel-art w-full h-full object-cover transition-transform duration-300" data-stitch-original-src="4d3cce1ad524118e===../../images/service_nexus.jpg">
+                      </div>
+                      <span class="bg-acid-lime text-ink-black font-label text-label-sm uppercase px-3 py-1.5 border-2 border-ink-black comic-shadow-ink">INSPECT NEXUS ↗</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 02 NODE -->
+              <div class="lg:col-span-5 comic-panel-wrap" data-comic-reveal="slash-right">
+                <div role="button" tabindex="0" data-discipline="node" class="discipline-shell bg-ink-black p-[4px] lg:comic-poly-tr h-full cursor-pointer">
+                  <div class="bg-neon-pink lg:comic-poly-tr h-full relative overflow-hidden p-6 sm:p-8 flex flex-col justify-between gap-4 min-h-[420px]">
+                    <div class="halftone-dark absolute inset-0 opacity-20 pointer-events-none"></div>
+                    <div class="relative z-10 flex flex-col gap-3 lg:pl-8">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-label text-label-sm uppercase bg-acid-lime text-ink-black px-2.5 py-1 border-2 border-ink-black">02 — NODE</span>
+                        <span class="font-label text-label-sm uppercase bg-comic-white text-ink-black px-2 py-1 border-2 border-ink-black">AI-POWERED KIOSKS</span>
+                      </div>
+                      <h3 class="font-display text-headline-lg-mobile sm:text-headline-md uppercase text-ink-black">INTELLIGENT IN-STORE KIOSKS.</h3>
+                      <p class="font-body text-body-md text-ink-black border-l-4 border-ink-black pl-3.5">Interactive physical kiosks with embedded AI, voice interfaces, customer assistance, and product discovery.</p>
+                      <div class="bg-acid-lime border-2 border-ink-black px-3.5 py-2 comic-shadow-ink rotate-1 self-start">
+                        <span class="font-label text-label-sm text-ink-black block">&#34;Ask the store kiosk by voice—get instant stock &amp; sizing guidance.&#34;</span>
+                      </div>
+                    </div>
+                    <div class="relative z-10 flex items-end justify-between gap-4 mt-auto lg:pl-8">
+                      <div class="w-44 h-36 border-4 border-ink-black comic-shadow-ink overflow-hidden -rotate-2 bg-near-black-violet">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrArzBoBtvmdyC5lVis-7jeyIf1v4XA_-jfwBjUAeC_QkijrQG-bOaLsFes4xFnSoxbsDS7Je4S5YtCBXlzC4V5vQWxMcSJeigvoMO7_qTO3Hen_Uq9wNPRFGzq2tszNnqo2uiMKQxsTH1FBL60_066zbMmRxEAU202D2cUjh5prprUl4TVK2BjfR4vf-kZKMDmzndmROty60qmTzEtuWL5xxfZR1850_1VeOOubhbr3al6AZ1Ly" alt="NODE AI-powered retail kiosk manga illustration" class="panel-art w-full h-full object-cover transition-transform duration-300" data-stitch-original-src="1993a844d3e521b8===../../images/service_node.jpg">
+                      </div>
+                      <span class="bg-comic-white text-ink-black font-label text-label-sm uppercase px-3 py-1.5 border-2 border-ink-black comic-shadow-ink">INSPECT NODE ↗</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ROW 2: 03 RE:FORM + 04 FORME -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+              <!-- 03 RE:FORM -->
+              <div class="lg:col-span-5 comic-panel-wrap" data-comic-reveal="drop-slam">
+                <div role="button" tabindex="0" data-discipline="reform" class="discipline-shell bg-ink-black p-[4px] lg:comic-poly-ml h-full cursor-pointer">
+                  <div class="bg-electric-violet text-comic-white lg:comic-poly-ml h-full relative overflow-hidden p-6 sm:p-8 flex flex-col justify-between gap-4 min-h-[400px]">
+                    <div class="halftone-light absolute inset-0 opacity-40 pointer-events-none"></div>
+                    <div class="relative z-10 flex flex-col gap-3">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-label text-label-sm uppercase bg-acid-lime text-ink-black px-2.5 py-1 border-2 border-ink-black">03 — RE:FORM</span>
+                        <span class="font-label text-label-sm uppercase text-comic-white">BRAND REINVENTION</span>
+                      </div>
+                      <h3 class="font-display text-headline-lg-mobile sm:text-headline-md uppercase text-comic-white">MODERNISE YOUR IDENTITY.</h3>
+                      <p class="font-body text-body-md text-comic-white border-l-4 border-acid-lime pl-3.5">Branding, visual design, logo systems, positioning, and contemporary communication for established businesses.</p>
+                      <div class="bg-near-black-violet border-2 border-acid-lime px-3.5 py-2 -rotate-1 self-start">
+                        <span class="font-label text-label-sm text-acid-lime block">&#34;Turn a dated 2010s logo into a sharp, unmistakable brand system.&#34;</span>
+                      </div>
+                    </div>
+                    <div class="relative z-10 flex items-end justify-between gap-4 mt-auto">
+                      <div class="w-44 h-36 border-4 border-ink-black comic-shadow-lime overflow-hidden rotate-1 bg-near-black-violet">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCFpArvI5KdiDfwak7xDSRK-Htl9PrUQK_RR-0Rka_jj4aqjtCRj9zga7bJUwYVVwuL_C5dZGCYyghYIgPw1GsdQ5azuq9jjN9t8AMll0y3DsQwjzVkVpPWNzqL_cbSYNV8zd6BfS6JcZqm_cA2aof8j7Q6aWZyiKHh0W7vgjCtturqn-x-HFltv_g3P4lAsACOnD0hDVJSpf_SHxTdAX9HeIwJ2dODFFr3XFwOMN3OZwyTn0GESNH_" alt="RE:FORM brand reinvention manga illustration" class="panel-art w-full h-full object-cover transition-transform duration-300" data-stitch-original-src="5b25fad1991c0ca2===../../images/service_reform.jpg">
+                      </div>
+                      <span class="bg-acid-lime text-ink-black font-label text-label-sm uppercase px-3 py-1.5 border-2 border-ink-black comic-shadow-ink">INSPECT RE:FORM ↗</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 04 FORME -->
+              <div class="lg:col-span-7 comic-panel-wrap" data-comic-reveal="zoom-burst">
+                <div role="button" tabindex="0" data-discipline="forme" class="discipline-shell bg-ink-black p-[4px] lg:comic-poly-mr h-full cursor-pointer">
+                  <div class="bg-acid-lime lg:comic-poly-mr h-full relative overflow-hidden p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center min-h-[400px]">
+                    <div class="halftone-dark absolute inset-0 opacity-25 pointer-events-none"></div>
+                    <div class="sm:col-span-5 relative z-10 lg:pl-6 order-2 sm:order-1">
+                      <div class="border-4 border-ink-black comic-shadow-ink overflow-hidden -rotate-2 h-56 bg-near-black-violet">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-6cchK7HRUupH2bOQ1M11A2tglgwCNeXef84hXr4h6BNV5FxyjNSZRLfmFc8sVvq31Wk0-O4dvaNhVpypwNiQuDSy1-kCpVac6GAUUnp9QudzOUXl_F8hLvurUEQP3sUsKCEdyhDPJbaEr_t6WorThKYGrCIFWt6TM-TGpw-vuddB2hs_b1xqSM1TCdg4FwPCO2zTAylhI29Hsz2uR87WPzIAyExzkx5z816sSGg22TWyypKX5g" alt="FORME sustainable packaging manga illustration" class="panel-art w-full h-full object-cover transition-transform duration-300" data-stitch-original-src="87e1e363cfc21e24===../../images/service_forme.jpg">
+                      </div>
+                    </div>
+                    <div class="sm:col-span-7 relative z-10 flex flex-col justify-between gap-3 order-1 sm:order-2">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-label text-label-sm uppercase bg-comic-white text-ink-black px-2.5 py-1 border-2 border-ink-black">04 — FORME</span>
+                        <span class="font-label text-label-sm uppercase bg-ink-black text-comic-white px-2.5 py-1">SUSTAINABLE PACKAGING</span>
+                      </div>
+                      <h3 class="font-display text-headline-lg-mobile sm:text-headline-md uppercase text-ink-black">ECO-CONSCIOUS PACKAGING THAT SELLS.</h3>
+                      <p class="font-body text-body-md text-ink-black border-l-4 border-ink-black pl-3.5">Aesthetic, environmentally conscious product packaging, labels, material selection, and production coordination.</p>
+                      <div class="bg-comic-white border-2 border-ink-black px-3.5 py-2 comic-shadow-ink rotate-1 self-start">
+                        <span class="font-label text-label-sm text-ink-black block">&#34;FSC-certified boxes, soy-ink labels &amp; vendor-ready dielines.&#34;</span>
+                      </div>
+                      <span class="self-start bg-electric-cyan text-ink-black font-label text-label-sm uppercase px-3 py-1.5 border-2 border-ink-black comic-shadow-ink">INSPECT FORME ↗</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ROW 3: 05 FRAME + 06 DIALOGUE -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+              <!-- 05 FRAME -->
+              <div class="lg:col-span-7 comic-panel-wrap" data-comic-reveal="flip-up">
+                <div role="button" tabindex="0" data-discipline="frame" class="discipline-shell bg-ink-black p-[4px] lg:comic-poly-bl h-full cursor-pointer">
+                  <div class="bg-near-black-violet text-comic-white lg:comic-poly-bl h-full relative overflow-hidden p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center min-h-[380px]">
+                    <div class="halftone-neon absolute inset-0 opacity-65 pointer-events-none"></div>
+                    <div class="sm:col-span-7 relative z-10 flex flex-col justify-between gap-3">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-label text-label-sm uppercase bg-electric-cyan text-ink-black px-2.5 py-1 border-2 border-ink-black">05 — FRAME</span>
+                        <span class="font-label text-label-sm uppercase text-electric-cyan">WEBSITE DEVELOPMENT</span>
+                      </div>
+                      <h3 class="font-display text-headline-lg-mobile sm:text-headline-md uppercase text-comic-white">FAST WEBSITES &amp; WEB APPS.</h3>
+                      <p class="font-body text-body-md text-comic-white border-l-4 border-electric-cyan pl-3.5">Professional business websites, e-commerce stores, landing pages, portfolios, and custom web applications.</p>
+                      <div class="bg-deep-purple border-2 border-electric-cyan px-3.5 py-2 -rotate-1 self-start">
+                        <span class="font-label text-label-sm text-electric-cyan block">&#34;Conversion-ready storefronts &amp; custom portals built to scale.&#34;</span>
+                      </div>
+                      <span class="self-start bg-acid-lime text-ink-black font-label text-label-sm uppercase px-3 py-1.5 border-2 border-ink-black comic-shadow-ink">INSPECT FRAME ↗</span>
+                    </div>
+                    <div class="sm:col-span-5 relative z-10">
+                      <div class="border-4 border-electric-cyan overflow-hidden rotate-1 h-56 bg-deep-purple">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCL4e5l3bihlxzLkjvQrUFfbyRZdljlzhIZZHQEyGk3DP_9RFuuudz4Nc-yGKySWJBtRrt0HdgRBhpZmOBTdWMyooxRmq6NH67L_7_VKfkbHiZ0U8M3lAvef1NXnY5uUVVFocxa2t1Vzz-newSyXpXYaf2ciFueniZBYoR8QEK8P5ZezaIRQYkkEUhih9ZPPSXfu3oYl3cWjQLXFfITtsYGkdsaM-nhOcO7XLw0OUceXpO2eWH3" alt="FRAME website development manga illustration" class="panel-art w-full h-full object-cover transition-transform duration-300" data-stitch-original-src="f0af9bcbc2091918===../../images/service_frame.jpg">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 06 DIALOGUE -->
+              <div class="lg:col-span-5 comic-panel-wrap" data-comic-reveal="slash-right">
+                <div role="button" tabindex="0" data-discipline="dialogue" class="discipline-shell bg-ink-black p-[4px] lg:comic-poly-br h-full cursor-pointer">
+                  <div class="bg-comic-white text-ink-black lg:comic-poly-br h-full relative overflow-hidden p-6 sm:p-8 flex flex-col justify-between gap-4 min-h-[380px]">
+                    <div class="halftone-dark absolute inset-0 opacity-15 pointer-events-none"></div>
+                    <div class="relative z-10 flex flex-col gap-3 lg:pl-4">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-label text-label-sm uppercase bg-neon-pink text-ink-black px-2.5 py-1 border-2 border-ink-black">06 — DIALOGUE</span>
+                        <span class="font-label text-label-sm uppercase text-electric-violet">AI CHATBOTS</span>
+                      </div>
+                      <h3 class="font-display text-headline-lg-mobile sm:text-headline-md uppercase text-ink-black">24/7 CONVERSATIONAL ASSISTANTS.</h3>
+                      <p class="font-body text-body-md text-ink-black border-l-4 border-neon-pink pl-3.5">Customer-support chatbots, WhatsApp assistants, website bots, RAG knowledge bots, and lead-generation systems.</p>
+                      <div class="bg-acid-lime border-2 border-ink-black px-3.5 py-2 comic-shadow-ink rotate-1 self-start">
+                        <span class="font-label text-label-sm text-ink-black block">&#34;Trained on your docs—answering WhatsApp &amp; web leads in seconds.&#34;</span>
+                      </div>
+                    </div>
+                    <div class="relative z-10 flex items-end justify-between gap-4 mt-auto lg:pl-4">
+                      <div class="w-44 h-36 border-4 border-ink-black comic-shadow-pink overflow-hidden -rotate-1 bg-near-black-violet">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAUZN9It0aD6T0bszRB3CxMIp5V3IlHw3aS3bsLB194ba5wuF6bttGxd8Da1vzcM4MblmNS8Li9ehQPmWn3Vl3Yr6VhrnF1t-TfN2CiU5600PesWoPgo4tRMHhiH8F443G4bXqG-YiwU5zkB8APlSczQLdEuIkQ8dN49r3wrxv-8mXQvpuKFIISnEeB32guzu1xuFxsJ2QtEUPs82x1iqDpZWWq0o0fZVKGsRjCcZIp7rfvTf-xgzVO0A" alt="DIALOGUE AI chatbots manga illustration" class="panel-art w-full h-full object-cover transition-transform duration-300" data-stitch-original-src="eabc6a7ca8c0a3e4===../../images/service_dialogue.jpg">
+                      </div>
+                      <span class="bg-neon-pink text-ink-black font-label text-label-sm uppercase px-3 py-1.5 border-2 border-ink-black comic-shadow-ink">INSPECT DIALOGUE ↗</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           05. WHY RYMAE — SIX PRACTICAL CAPABILITIES LEFT-TO-RIGHT
+      ========================================================== -->
+      <section class="bg-near-black-violet text-comic-white halftone-neon py-16 lg:py-24 px-4 lg:px-8 border-b-4 border-electric-violet">
+        <div class="max-w-[1440px] mx-auto">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-12">
+            <div class="lg:col-span-7">
+              <span class="inline-block font-label text-label-lg uppercase bg-acid-lime text-ink-black px-3 py-1 border-2 border-ink-black mb-4">PRACTICAL BUSINESS MODERNISATION</span>
+              <h2 class="font-display text-display-lg-mobile sm:text-display-lg uppercase text-comic-white text-balance">
+                SMARTER. MORE DISTINCTIVE. READY FOR WHAT&#39;S NEXT.
+              </h2>
+            </div>
+            <div class="lg:col-span-5 border-l-4 border-acid-lime pl-5">
+              <p class="font-body text-body-md text-violet-tint text-pretty">
+                Most businesses hire separate vendors for AI automation, kiosks, branding, packaging, and web development. Rymae brings all six together under one practical studio.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 items-stretch">
+            <article class="comic-panel-wrap bg-electric-cyan text-ink-black border-4 border-ink-black p-4 comic-shadow-pink -rotate-1 transition-transform duration-150 hover:rotate-0 hover:-translate-y-1 flex flex-col justify-between gap-3" data-comic-reveal="slide-ltr" style="animation-delay: 0ms;">
+              <h3 class="self-start inline-block bg-ink-black text-acid-lime px-2.5 py-1 font-display text-title-lg uppercase comic-shadow-pink -rotate-2">NEXUS</h3>
+              <p class="font-body text-body-md text-ink-black">Multi-agent AI for ops, sales &amp; support.</p>
+            </article>
+
+            <article class="comic-panel-wrap bg-neon-pink text-ink-black border-4 border-ink-black p-4 comic-shadow-lime rotate-1 transition-transform duration-150 hover:rotate-0 hover:-translate-y-1 flex flex-col justify-between gap-3" data-comic-reveal="slide-ltr" style="animation-delay: 90ms;">
+              <h3 class="self-start inline-block bg-ink-black text-neon-pink px-2.5 py-1 font-display text-title-lg uppercase comic-shadow-lime rotate-1">NODE</h3>
+              <p class="font-body text-body-md text-ink-black">AI-powered voice &amp; retail kiosks.</p>
+            </article>
+
+            <article class="comic-panel-wrap bg-electric-violet text-comic-white border-4 border-ink-black p-4 comic-shadow-lime -rotate-1 transition-transform duration-150 hover:rotate-0 hover:-translate-y-1 flex flex-col justify-between gap-3" data-comic-reveal="slide-ltr" style="animation-delay: 180ms;">
+              <h3 class="self-start inline-block bg-acid-lime text-ink-black px-2.5 py-1 border-2 border-ink-black font-display text-title-lg uppercase comic-shadow-ink rotate-2">RE:FORM</h3>
+              <p class="font-body text-body-md text-comic-white">Brand reinvention &amp; logo systems.</p>
+            </article>
+
+            <article class="comic-panel-wrap bg-acid-lime text-ink-black border-4 border-ink-black p-4 comic-shadow-violet rotate-1 transition-transform duration-150 hover:rotate-0 hover:-translate-y-1 flex flex-col justify-between gap-3" data-comic-reveal="slide-ltr" style="animation-delay: 270ms;">
+              <h3 class="self-start inline-block bg-ink-black text-electric-cyan px-2.5 py-1 font-display text-title-lg uppercase comic-shadow-violet -rotate-1">FORME</h3>
+              <p class="font-body text-body-md text-ink-black">Sustainable packaging &amp; production.</p>
+            </article>
+
+            <article class="comic-panel-wrap bg-deep-purple text-comic-white border-4 border-electric-cyan p-4 comic-shadow-pink -rotate-1 transition-transform duration-150 hover:rotate-0 hover:-translate-y-1 flex flex-col justify-between gap-3" data-comic-reveal="slide-ltr" style="animation-delay: 360ms;">
+              <h3 class="self-start inline-block bg-electric-cyan text-ink-black px-2.5 py-1 border-2 border-ink-black font-display text-title-lg uppercase comic-shadow-ink rotate-1">FRAME</h3>
+              <p class="font-body text-body-md text-comic-white">Websites, stores &amp; custom web apps.</p>
+            </article>
+
+            <article class="comic-panel-wrap bg-comic-white text-ink-black border-4 border-ink-black p-4 comic-shadow-lime rotate-1 transition-transform duration-150 hover:rotate-0 hover:-translate-y-1 flex flex-col justify-between gap-3" data-comic-reveal="slide-ltr" style="animation-delay: 450ms;">
+              <h3 class="self-start inline-block bg-electric-violet text-comic-white px-2.5 py-1 border-2 border-ink-black font-display text-title-lg uppercase comic-shadow-lime -rotate-1">DIALOGUE</h3>
+              <p class="font-body text-body-md text-ink-black">WhatsApp, RAG &amp; support chatbots.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           06. EXPERIMENTS / SELECTED WORK
+      ========================================================== -->
+      <section id="experiments" class="bg-deep-purple text-comic-white py-16 lg:py-24 px-4 lg:px-8 border-b-4 border-ink-black">
+        <div class="max-w-[1440px] mx-auto">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+            <div>
+              <span class="inline-block font-label text-label-lg uppercase bg-neon-pink text-ink-black px-3 py-1 border-2 border-ink-black mb-3">CHAPTER 03 — CONCRETE EXAMPLES</span>
+              <h2 class="font-display text-display-lg-mobile sm:text-display-lg uppercase text-comic-white">MODERNISATION IN ACTION.</h2>
+            </div>
+            <p class="font-body text-body-md text-violet-tint max-w-md">Practical systems, kiosks, rebrands, packaging, websites, and chatbots built for real business workflows.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Case study categories">
+            <button type="button" data-filter="all" class="exp-filter px-4 py-2 bg-acid-lime text-ink-black border-2 border-ink-black font-label text-label-sm uppercase">ALL</button>
+            <button type="button" data-filter="ai" class="exp-filter px-4 py-2 bg-near-black-violet text-comic-white border-2 border-electric-violet font-label text-label-sm uppercase hover:border-acid-lime">MULTI-AGENT AI</button>
+            <button type="button" data-filter="kiosks" class="exp-filter px-4 py-2 bg-near-black-violet text-comic-white border-2 border-electric-violet font-label text-label-sm uppercase hover:border-acid-lime">AI KIOSKS</button>
+            <button type="button" data-filter="brand" class="exp-filter px-4 py-2 bg-near-black-violet text-comic-white border-2 border-electric-violet font-label text-label-sm uppercase hover:border-acid-lime">BRAND &amp; PACKAGING</button>
+            <button type="button" data-filter="web" class="exp-filter px-4 py-2 bg-near-black-violet text-comic-white border-2 border-electric-violet font-label text-label-sm uppercase hover:border-acid-lime">WEB &amp; CHATBOTS</button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+            <!-- 01 NEXUS -->
+            <article role="button" tabindex="0" data-category="ai" data-exp="nexus-ops" data-comic-reveal="slide-ltr" style="animation-delay: 0ms;" class="comic-panel-wrap exp-card work-card md:col-span-7 bg-comic-white text-ink-black border-4 border-ink-black comic-shadow-lime overflow-hidden cursor-pointer">
+              <div class="h-64 border-b-4 border-ink-black relative overflow-hidden bg-near-black-violet">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD02bbaGxq2iFhe_ZGkNa_-aqrVnP1siUBMPPjo9HI5pG22mOxdoBBWhqLODqFscXqxn32qqBndtCNNxbXaYQhf-cwRPCbsVhEPbNaiYIfmNDx5zjUBReu4-nt5EEz1KB4Abaf0YHnwiLvNpwgUaSPhE4yiw78dQHAM1uoQDsGIXwplF9sUfIG57k2vWQoRVmj-T3HV7M8OQZRTfv03Gfg3_rAHuW8cN8JlzHtEc6uqP0rHE2SQ8g" alt="Multi-Agent Ops and Sales Desk" class="work-img w-full h-full object-cover" data-stitch-original-src="4d3cce1ad524118e===../../images/service_nexus.jpg">
+                <span class="absolute top-3 left-3 bg-acid-lime text-ink-black font-label text-label-sm uppercase px-2.5 py-1 border-2 border-ink-black">01 // NEXUS MULTI-AGENT AI</span>
+                <span class="work-cta absolute bottom-3 right-3 bg-ink-black text-acid-lime font-label text-label-sm uppercase px-3 py-1.5 border-2 border-acid-lime">LAUNCH CASE ↗</span>
+              </div>
+              <div class="p-6 flex flex-col gap-2">
+                <h3 class="font-display text-headline-md uppercase">MULTI-AGENT OPS &amp; SALES DESK</h3>
+                <p class="font-body text-body-md">Specialised AI agents collaborating across lead qualification, research briefs, support triage, and CRM updates.</p>
+              </div>
+            </article>
+
+            <!-- 02 NODE -->
+            <article role="button" tabindex="0" data-category="kiosks" data-exp="node-kiosk" data-comic-reveal="slide-ltr" style="animation-delay: 120ms;" class="comic-panel-wrap exp-card work-card md:col-span-5 bg-near-black-violet text-comic-white border-4 border-electric-cyan comic-shadow-pink overflow-hidden cursor-pointer">
+              <div class="h-64 border-b-4 border-electric-cyan relative overflow-hidden bg-deep-purple">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrArzBoBtvmdyC5lVis-7jeyIf1v4XA_-jfwBjUAeC_QkijrQG-bOaLsFes4xFnSoxbsDS7Je4S5YtCBXlzC4V5vQWxMcSJeigvoMO7_qTO3Hen_Uq9wNPRFGzq2tszNnqo2uiMKQxsTH1FBL60_066zbMmRxEAU202D2cUjh5prprUl4TVK2BjfR4vf-kZKMDmzndmROty60qmTzEtuWL5xxfZR1850_1VeOOubhbr3al6AZ1Ly" alt="Retail Voice and Discovery Kiosk" class="work-img w-full h-full object-cover" data-stitch-original-src="1993a844d3e521b8===../../images/service_node.jpg">
+                <span class="absolute top-3 left-3 bg-electric-cyan text-ink-black font-label text-label-sm uppercase px-2.5 py-1 border-2 border-ink-black">02 // NODE AI KIOSKS</span>
+                <span class="work-cta absolute bottom-3 right-3 bg-acid-lime text-ink-black font-label text-label-sm uppercase px-3 py-1.5 border-2 border-ink-black">INSPECT KIOSK ↗</span>
+              </div>
+              <div class="p-6 flex flex-col gap-2">
+                <h3 class="font-display text-headline-md uppercase text-acid-lime">RETAIL VOICE &amp; DISCOVERY KIOSK</h3>
+                <p class="font-body text-body-md">In-store touchscreen kiosk with voice search, live inventory lookup, and guided product assistance.</p>
+              </div>
+            </article>
+
+            <!-- 03 RE:FORM x FORME -->
+            <article role="button" tabindex="0" data-category="brand" data-exp="reform-forme" data-comic-reveal="slide-ltr" style="animation-delay: 0ms;" class="comic-panel-wrap exp-card work-card md:col-span-5 bg-near-black-violet text-comic-white border-4 border-neon-pink comic-shadow-violet overflow-hidden cursor-pointer">
+              <div class="h-64 border-b-4 border-neon-pink relative overflow-hidden bg-deep-purple">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-6cchK7HRUupH2bOQ1M11A2tglgwCNeXef84hXr4h6BNV5FxyjNSZRLfmFc8sVvq31Wk0-O4dvaNhVpypwNiQuDSy1-kCpVac6GAUUnp9QudzOUXl_F8hLvurUEQP3sUsKCEdyhDPJbaEr_t6WorThKYGrCIFWt6TM-TGpw-vuddB2hs_b1xqSM1TCdg4FwPCO2zTAylhI29Hsz2uR87WPzIAyExzkx5z816sSGg22TWyypKX5g" alt="Modern Identity and Eco Packaging" class="work-img w-full h-full object-cover" data-stitch-original-src="87e1e363cfc21e24===../../images/service_forme.jpg">
+                <span class="absolute top-3 left-3 bg-neon-pink text-ink-black font-label text-label-sm uppercase px-2.5 py-1 border-2 border-ink-black">03–04 // RE:FORM × FORME</span>
+                <span class="work-cta absolute bottom-3 right-3 bg-comic-white text-ink-black font-label text-label-sm uppercase px-3 py-1.5 border-2 border-ink-black">VIEW REBRAND ↗</span>
+              </div>
+              <div class="p-6 flex flex-col gap-2">
+                <h3 class="font-display text-headline-md uppercase text-electric-cyan">MODERN IDENTITY &amp; ECO PACKAGING</h3>
+                <p class="font-body text-body-md">Complete logo and visual system refresh paired with FSC-certified, soy-ink packaging and production dielines.</p>
+              </div>
+            </article>
+
+            <!-- 04 FRAME x DIALOGUE -->
+            <article role="button" tabindex="0" data-category="web" data-exp="frame-dialogue" data-comic-reveal="slide-ltr" style="animation-delay: 120ms;" class="comic-panel-wrap exp-card work-card md:col-span-7 bg-acid-lime text-ink-black border-4 border-ink-black comic-shadow-pink overflow-hidden cursor-pointer">
+              <div class="h-64 border-b-4 border-ink-black relative overflow-hidden bg-near-black-violet">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCL4e5l3bihlxzLkjvQrUFfbyRZdljlzhIZZHQEyGk3DP_9RFuuudz4Nc-yGKySWJBtRrt0HdgRBhpZmOBTdWMyooxRmq6NH67L_7_VKfkbHiZ0U8M3lAvef1NXnY5uUVVFocxa2t1Vzz-newSyXpXYaf2ciFueniZBYoR8QEK8P5ZezaIRQYkkEUhih9ZPPSXfu3oYl3cWjQLXFfITtsYGkdsaM-nhOcO7XLw0OUceXpO2eWH3" alt="E-Commerce Storefront and WhatsApp RAG Bot" class="work-img w-full h-full object-cover" data-stitch-original-src="f0af9bcbc2091918===../../images/service_frame.jpg">
+                <span class="absolute top-3 left-3 bg-ink-black text-acid-lime font-label text-label-sm uppercase px-2.5 py-1 border-2 border-acid-lime">05–06 // FRAME × DIALOGUE</span>
+                <span class="work-cta absolute bottom-3 right-3 bg-neon-pink text-ink-black font-label text-label-sm uppercase px-3 py-1.5 border-2 border-ink-black">INSPECT BUILD ↗</span>
+              </div>
+              <div class="p-6 flex flex-col gap-2">
+                <h3 class="font-display text-headline-md uppercase">E-COMMERCE &amp; WHATSAPP RAG BOT</h3>
+                <p class="font-body text-body-md">Custom e-commerce storefront integrated with a 24/7 WhatsApp and website assistant trained on product docs.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           07. CONTACT — EXPERIMENTAL TRANSMISSION + LIVE NEON PREVIEW
+      ========================================================== -->
+      <section id="contact" class="bg-electric-violet halftone-light py-16 lg:py-24 px-4 lg:px-8 border-b-4 border-ink-black">
+        <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- LEFT: Pitch + Live Neon Transmission Preview -->
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <div>
+              <span class="inline-block font-label text-label-sm uppercase bg-ink-black text-acid-lime px-3 py-1 mb-3">FINAL PANEL // LIVE TRANSMISSION</span>
+              <h2 class="font-display text-headline-lg-mobile sm:text-headline-lg uppercase text-comic-white mb-3">YOUR BUSINESS. READY FOR WHAT&#39;S NEXT.</h2>
+              <p class="font-body text-body-md text-comic-white">Type your brief to preview your live neon dispatch in real time before transmitting.</p>
+            </div>
+
+            <!-- Live Neon Preview Card -->
+            <div id="neon-preview-card" class="bg-near-black-violet text-comic-white border-4 border-acid-lime p-6 comic-shadow-ink-lg flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-electric-violet pb-3">
+                <span id="preview-signal-badge" class="font-label text-label-sm uppercase bg-acid-lime text-ink-black px-2.5 py-1">LIVE PREVIEW // STANDBY</span>
+                <div class="flex items-center gap-1.5" role="group" aria-label="Preview neon accent">
+                  <button type="button" data-neon-theme="lime" aria-label="Acid Lime accent" class="neon-theme-btn w-5 h-5 bg-acid-lime border-2 border-comic-white"></button>
+                  <button type="button" data-neon-theme="pink" aria-label="Neon Pink accent" class="neon-theme-btn w-5 h-5 bg-neon-pink border-2 border-ink-black"></button>
+                  <button type="button" data-neon-theme="cyan" aria-label="Electric Cyan accent" class="neon-theme-btn w-5 h-5 bg-electric-cyan border-2 border-ink-black"></button>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-2 font-label text-label-sm uppercase">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-violet-tint">SENDER:</span>
+                  <span id="preview-name" class="text-acid-lime truncate">ANONYMOUS_ENTITY</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-violet-tint">CHANNEL:</span>
+                  <span id="preview-email" class="text-electric-cyan truncate">PENDING_SIGNAL</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-violet-tint">SERVICE:</span>
+                  <span id="preview-system" class="bg-electric-violet text-comic-white px-2 py-0.5">FULL MODERNISATION SUITE</span>
+                </div>
+              </div>
+
+              <div class="border-l-4 border-acid-lime pl-4 py-1">
+                <span class="font-label text-label-sm uppercase text-violet-tint block mb-1">DISPATCH PAYLOAD:</span>
+                <p id="preview-message" class="font-body text-body-md text-comic-white break-words">Awaiting your brief...</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Experimental Contact Form -->
+          <div class="lg:col-span-7 bg-comic-white text-ink-black border-4 border-ink-black p-6 sm:p-8 comic-shadow-ink-lg">
+            <form id="rymae-contact-form" class="grid grid-cols-1 sm:grid-cols-2 gap-5" novalidate>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg uppercase">Name *</span>
+                <input required type="text" name="name" id="contact-name" placeholder="Your full name" class="w-full px-4 py-3 bg-comic-white border-4 border-ink-black font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-violet focus:bg-acid-lime">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg uppercase">Work Email *</span>
+                <input required type="email" name="email" id="contact-email" placeholder="you@company.com" class="w-full px-4 py-3 bg-comic-white border-4 border-ink-black font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-violet focus:bg-acid-lime">
+              </label>
+              <label class="sm:col-span-2 flex flex-col gap-1.5">
+                <span class="font-label text-label-lg uppercase">Which service are you looking for?</span>
+                <select name="transform" id="contact-transform" class="w-full px-4 py-3 bg-comic-white border-4 border-ink-black font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-violet focus:bg-acid-lime">
+                  <option value="Full Modernisation Suite">Full Modernisation Suite (All 6 Services)</option>
+                  <option value="NEXUS">01 — NEXUS (Multi-Agent AI Systems)</option>
+                  <option value="NODE">02 — NODE (AI-Powered Kiosks)</option>
+                  <option value="RE:FORM">03 — RE:FORM (Brand Reinvention)</option>
+                  <option value="FORME">04 — FORME (Sustainable Packaging)</option>
+                  <option value="FRAME">05 — FRAME (Website Development)</option>
+                  <option value="DIALOGUE">06 — DIALOGUE (AI Chatbots)</option>
+                </select>
+              </label>
+              <label class="sm:col-span-2 flex flex-col gap-1.5">
+                <span class="font-label text-label-lg uppercase">Message *</span>
+                <textarea required name="message" id="contact-message" rows="4" placeholder="Tell us what you want to modernise..." class="w-full px-4 py-3 bg-comic-white border-4 border-ink-black font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-violet focus:bg-acid-lime"></textarea>
+              </label>
+              <div id="form-feedback" class="sm:col-span-2 hidden p-4 border-4 border-ink-black bg-acid-lime text-ink-black font-body text-body-md" role="status"></div>
+              <div class="sm:col-span-2">
+                <button type="submit" class="inline-flex items-center justify-center gap-2 px-7 py-4 bg-neon-pink text-ink-black border-4 border-ink-black font-label text-label-lg uppercase comic-shadow-ink transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0.5">
+                  <span>SEND THE TRANSMISSION →</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- =========================================================
+         08. FOOTER
+    ========================================================== -->
+    <footer class="bg-ink-black text-comic-white py-12 px-4 lg:px-8">
+      <div class="max-w-[1440px] mx-auto flex flex-col gap-8">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-b border-electric-violet/40 pb-8">
+          <div>
+            <span class="font-display text-display-lg-mobile sm:text-display-lg uppercase tracking-tight text-acid-lime block">RYMAE</span>
+            <p class="font-label text-label-lg uppercase text-electric-cyan mt-1">REINVENTING BUSINESS FOR WHAT&#39;S NEXT.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-6 font-label text-label-sm uppercase">
+            <a href="#studio" class="hover:text-acid-lime">Studio</a>
+            <a href="#disciplines" class="hover:text-acid-lime">Disciplines</a>
+            <a href="#experiments" class="hover:text-acid-lime">Experiments</a>
+            <a href="#contact" class="hover:text-acid-lime">Contact</a>
+          </div>
+          <div class="flex items-center gap-3 bg-deep-purple border-2 border-acid-lime px-3 py-2">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHkX_AJuWi_7v9cQTF5SB5XKjf42eIk4ZyKwxHI99qXMJ6hf8qTuNDSblv-E7ucfRgtJt2zf9Y1xjJn4outASjxHr1qv6LFhpguuGGKR5bISyQD74dROK5QkBXO45ilWE-mhSmq01I7dMdvdQrmIlycbyur8hAF3kR_hcWWXHhGi5rtPoIWePisV56EBnW-4RsOCzTKnwHjA6DuHkzDQuD9ozta10itcI9B6cCrytQEZmYJacCxwBKLM8LacY" alt="RYMAE Mascot Sticker" class="w-10 h-10 object-cover object-top border border-acid-lime" data-stitch-original-src="09996e112a967d19===../../images/footer_sticker_char.jpg">
+            <span class="font-label text-label-sm uppercase text-acid-lime">ISSUE 001 // LIVE</span>
+          </div>
+        </div>
+        <p class="font-label text-label-sm uppercase text-violet-tint">© RYMAE. ALL RIGHTS RESERVED.</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Detail Modal -->
+  <dialog id="detail-modal" class="p-0 bg-comic-white text-ink-black border-4 border-ink-black comic-shadow-violet max-w-2xl w-[92%] backdrop:bg-ink-black/85">
+    <header class="flex items-start justify-between gap-4 p-6 bg-acid-lime border-b-4 border-ink-black">
+      <div>
+        <span id="modal-tag" class="font-label text-label-sm uppercase bg-ink-black text-acid-lime px-2.5 py-0.5 inline-block mb-2"></span>
+        <h2 id="modal-title" class="font-display text-headline-md uppercase"></h2>
+      </div>
+      <button id="modal-close" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-10 h-10 bg-comic-white border-4 border-ink-black">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </header>
+    <div class="p-6 flex flex-col gap-4">
+      <p id="modal-headline" class="font-display text-title-lg uppercase text-electric-violet"></p>
+      <p id="modal-desc" class="font-body text-body-md"></p>
+      <div id="modal-extra" class="bg-near-black-violet text-acid-lime border-2 border-ink-black p-4 font-label text-label-sm uppercase"></div>
+    </div>
+    <footer class="flex items-center justify-end p-6 border-t-4 border-ink-black bg-comic-white">
+      <a href="#contact" id="modal-cta" class="px-5 py-2.5 bg-electric-violet text-comic-white border-4 border-ink-black font-label text-label-lg uppercase">START A BRIEF ↗</a>
+    </footer>
+  </dialog>
+
+  <!-- Mobile Nav Drawer -->
+  <dialog id="mobile-drawer" class="p-0 m-0 ml-auto h-full max-h-none w-80 bg-near-black-violet text-comic-white border-l-4 border-acid-lime backdrop:bg-ink-black/80">
+    <header class="flex items-center justify-between p-6 border-b-4 border-acid-lime bg-deep-purple">
+      <span class="font-display text-headline-md uppercase text-acid-lime">RYMAE NAV</span>
+      <button id="drawer-close" type="button" aria-label="Close navigation" class="inline-flex items-center justify-center w-10 h-10 bg-acid-lime text-ink-black border-2 border-ink-black">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </header>
+    <nav class="p-6 flex flex-col gap-4">
+      <a href="#studio" class="drawer-link font-label text-label-lg uppercase bg-deep-purple border-2 border-electric-violet p-3">STUDIO</a>
+      <a href="#disciplines" class="drawer-link font-label text-label-lg uppercase bg-deep-purple border-2 border-electric-violet p-3">DISCIPLINES</a>
+      <a href="#experiments" class="drawer-link font-label text-label-lg uppercase bg-deep-purple border-2 border-electric-violet p-3">EXPERIMENTS</a>
+      <a href="#contact" class="drawer-link font-label text-label-lg uppercase bg-acid-lime text-ink-black border-2 border-ink-black p-3">LET&#39;S COLLABORATE ↗</a>
+    </nav>
+  </dialog>
+
+  <script>
+    (function () {
+      // Scroll-triggered comic panel reveals (left-to-right & alternating comic motion)
+      const panels = document.querySelectorAll('.comic-panel-wrap');
+      if ('IntersectionObserver' in window) {
+        document.documentElement.classList.add('has-reveal-init');
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-inview');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+        panels.forEach((p) => observer.observe(p));
+      } else {
+        panels.forEach((p) => p.classList.add('is-inview'));
+      }
+
+      // Subtle scroll-linked parallax between hero headline and mascot
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const headlineCol = document.getElementById('hero-headline-col');
+      const charCol = document.getElementById('hero-character-col');
+      if (!prefersReduced && headlineCol && charCol) {
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            window.requestAnimationFrame(() => {
+              const y = Math.min(window.scrollY, 500);
+              headlineCol.style.transform = `translateY(${y * -0.08}px)`;
+              charCol.style.transform = `translateY(${y * 0.06}px)`;
+              ticking = false;
+            });
+            ticking = true;
+          }
+        }, { passive: true });
+      }
+
+      // Discipline & Case Study Modal Data
+      const modalData = {
+        nexus: { tag: '01 — NEXUS // MULTI-AGENT AI SYSTEMS', title: 'NEXUS', headline: 'SPECIALISED AGENTS THAT WORK TOGETHER.', desc: 'We build collaborating AI agents for business operations, research, customer support, sales workflows, and automation.', extra: 'CONCRETE EXAMPLE: Ops, Research & Sales agents triaging support tickets, drafting proposals, and syncing CRM records automatically.' },
+        node: { tag: '02 — NODE // AI-POWERED KIOSKS', title: 'NODE', headline: 'INTELLIGENT IN-STORE KIOSKS.', desc: 'We help businesses set up interactive physical kiosks with embedded AI, voice interfaces, customer assistance, and product discovery.', extra: 'CONCRETE EXAMPLE: Retail & lobby kiosks answering customer questions by voice, checking live inventory, and guiding product selection.' },
+        reform: { tag: '03 — RE:FORM // BRAND REINVENTION', title: 'RE:FORM', headline: 'MODERNISE YOUR IDENTITY.', desc: 'We modernise existing business identities through branding, visual design, logo systems, brand positioning, and contemporary communication.', extra: 'CONCRETE EXAMPLE: Refreshing legacy marks, typography, and messaging into a cohesive, modern brand identity system.' },
+        forme: { tag: '04 — FORME // SUSTAINABLE PACKAGING', title: 'FORME', headline: 'ECO-CONSCIOUS PACKAGING THAT SELLS.', desc: 'We design aesthetic, environmentally conscious product packaging, labels, material selection, and packaging production coordination.', extra: 'CONCRETE EXAMPLE: FSC-certified tactile boxes, soy-ink labels, material sourcing, and vendor-ready dielines.' },
+        frame: { tag: '05 — FRAME // WEBSITE DEVELOPMENT', title: 'FRAME', headline: 'FAST WEBSITES & WEB APPS.', desc: 'We build professional business websites, e-commerce stores, landing pages, portfolios, and custom web applications.', extra: 'CONCRETE EXAMPLE: High-converting e-commerce storefronts, product launch pages, and custom client portals.' },
+        dialogue: { tag: '06 — DIALOGUE // AI CHATBOTS', title: 'DIALOGUE', headline: '24/7 CONVERSATIONAL ASSISTANTS.', desc: 'We develop customer-support chatbots, WhatsApp assistants, website assistants, RAG-powered knowledge bots, and lead-generation conversational systems.', extra: 'CONCRETE EXAMPLE: WhatsApp & web assistants trained on your documentation to resolve support tickets and qualify leads 24/7.' },
+        'nexus-ops': { tag: '01 // NEXUS MULTI-AGENT AI', title: 'MULTI-AGENT OPS & SALES DESK', headline: 'COLLABORATING AGENTS FOR DAILY OPERATIONS', desc: 'A coordinated multi-agent workflow where intake, research, and CRM agents qualify inbound leads and prepare client-ready briefs.', extra: 'DELIVERABLES: Agent orchestration · CRM sync · Human-in-the-loop approval' },
+        'node-kiosk': { tag: '02 // NODE AI KIOSKS', title: 'RETAIL VOICE & DISCOVERY KIOSK', headline: 'EMBEDDED AI FOR PHYSICAL SPACES', desc: 'Touchscreen + voice-enabled retail kiosk helping shoppers find products, compare specs, and check real-time stock.', extra: 'DELIVERABLES: Kiosk hardware setup · Voice interface · Live inventory API' },
+        'reform-forme': { tag: '03–04 // RE:FORM × FORME', title: 'MODERN IDENTITY & ECO PACKAGING', headline: 'BRAND REFRESH + SUSTAINABLE PRODUCTION', desc: 'End-to-end visual rebrand paired with recyclable packaging structures, soy-ink labels, and print-vendor coordination.', extra: 'DELIVERABLES: Logo & brand book · Eco material spec · Print-ready dielines' },
+        'frame-dialogue': { tag: '05–06 // FRAME × DIALOGUE', title: 'E-COMMERCE & WHATSAPP RAG BOT', headline: 'CONVERSION STOREFRONT + 24/7 ASSISTANT', desc: 'Custom web storefront paired with a RAG-powered WhatsApp and web chatbot trained on product catalogues and order policies.', extra: 'DELIVERABLES: Custom storefront · RAG knowledge base · WhatsApp & web bot' }
+      };
+
+      const modal = document.getElementById('detail-modal');
+      const openModal = (key) => {
+        const item = modalData[key];
+        if (!item || !modal) return;
+        document.getElementById('modal-tag').textContent = item.tag;
+        document.getElementById('modal-title').textContent = item.title;
+        document.getElementById('modal-headline').textContent = item.headline;
+        document.getElementById('modal-desc').textContent = item.desc;
+        document.getElementById('modal-extra').textContent = item.extra;
+        modal.showModal();
+      };
+
+      document.querySelectorAll('[data-discipline], [data-exp]').forEach((el) => {
+        const key = el.dataset.discipline || el.dataset.exp;
+        el.addEventListener('click', () => openModal(key));
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(key); }
+        });
+      });
+
+      document.getElementById('modal-close')?.addEventListener('click', () => modal.close());
+      document.getElementById('modal-cta')?.addEventListener('click', () => modal.close());
+
+      const drawer = document.getElementById('mobile-drawer');
+      document.getElementById('mobile-nav-btn')?.addEventListener('click', () => drawer.showModal());
+      document.getElementById('drawer-close')?.addEventListener('click', () => drawer.close());
+      document.querySelectorAll('.drawer-link').forEach((a) => a.addEventListener('click', () => drawer.close()));
+
+      // Experiment filters
+      const filterBtns = document.querySelectorAll('.exp-filter');
+      const expCards = document.querySelectorAll('.exp-card');
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.filter;
+          filterBtns.forEach((b) => {
+            b.classList.remove('bg-acid-lime', 'text-ink-black');
+            b.classList.add('bg-near-black-violet', 'text-comic-white');
+          });
+          btn.classList.remove('bg-near-black-violet', 'text-comic-white');
+          btn.classList.add('bg-acid-lime', 'text-ink-black');
+          expCards.forEach((card) => {
+            if (cat === 'all' || card.dataset.category === cat) card.removeAttribute('hidden');
+            else card.setAttribute('hidden', '');
+          });
+        });
+      });
+
+      // Live Neon Contact Preview + Form Validation
+      const form = document.getElementById('rymae-contact-form');
+      const feedback = document.getElementById('form-feedback');
+      const inputName = document.getElementById('contact-name');
+      const inputEmail = document.getElementById('contact-email');
+      const inputTransform = document.getElementById('contact-transform');
+      const inputMessage = document.getElementById('contact-message');
+
+      const previewCard = document.getElementById('neon-preview-card');
+      const previewBadge = document.getElementById('preview-signal-badge');
+      const previewName = document.getElementById('preview-name');
+      const previewEmail = document.getElementById('preview-email');
+      const previewSystem = document.getElementById('preview-system');
+      const previewMessage = document.getElementById('preview-message');
+
+      const updateLivePreview = () => {
+        const n = (inputName?.value || '').trim();
+        const em = (inputEmail?.value || '').trim();
+        const sys = (inputTransform?.value || 'Full Arterial System').trim();
+        const msg = (inputMessage?.value || '').trim();
+
+        if (previewName) previewName.textContent = n || 'ANONYMOUS_ENTITY';
+        if (previewEmail) previewEmail.textContent = em || 'PENDING_SIGNAL';
+        if (previewSystem) previewSystem.textContent = sys.toUpperCase();
+        if (previewMessage) previewMessage.textContent = msg || 'Awaiting your plot twist...';
+        if (previewBadge) {
+          previewBadge.textContent = (n || em || msg) ? 'LIVE PREVIEW // SIGNAL LOCKED' : 'LIVE PREVIEW // STANDBY';
+        }
+      };
+
+      [inputName, inputEmail, inputMessage].forEach((el) => el?.addEventListener('input', updateLivePreview));
+      inputTransform?.addEventListener('change', updateLivePreview);
+
+      const themeClasses = {
+        lime: { border: 'border-acid-lime', badge: 'bg-acid-lime' },
+        pink: { border: 'border-neon-pink', badge: 'bg-neon-pink' },
+        cyan: { border: 'border-electric-cyan', badge: 'bg-electric-cyan' }
+      };
+      document.querySelectorAll('.neon-theme-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.neonTheme || 'lime';
+          const cfg = themeClasses[key];
+          if (!cfg || !previewCard || !previewBadge) return;
+          previewCard.classList.remove('border-acid-lime', 'border-neon-pink', 'border-electric-cyan');
+          previewCard.classList.add(cfg.border);
+          previewBadge.classList.remove('bg-acid-lime', 'bg-neon-pink', 'bg-electric-cyan');
+          previewBadge.classList.add(cfg.badge);
+          document.querySelectorAll('.neon-theme-btn').forEach((b) => {
+            b.classList.remove('border-comic-white');
+            b.classList.add('border-ink-black');
+          });
+          btn.classList.remove('border-ink-black');
+          btn.classList.add('border-comic-white');
+        });
+      });
+
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const data = new FormData(form);
+        const name = String(data.get('name') || '').trim();
+        const email = String(data.get('email') || '').trim();
+        const message = String(data.get('message') || '').trim();
+        feedback.classList.remove('hidden', 'bg-neon-pink', 'bg-acid-lime');
+        if (!name || !email || !email.includes('@') || !message) {
+          feedback.classList.add('bg-neon-pink');
+          feedback.textContent = 'Please complete your Name, a valid Work Email, and your Message.';
+          return;
+        }
+        feedback.classList.add('bg-acid-lime');
+        feedback.textContent = `Transmission staged for ${name}. Note: this interactive prototype validates your brief locally without sending an external email.`;
+        form.reset();
+        updateLivePreview();
+      });
+    })();
+  </script>
+
+
+</body></html>

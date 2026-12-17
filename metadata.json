@@ -1,0 +1,6 @@
+{
+  "name": "RYMAE — Neon Anime Creative Universe",
+  "description": "RYMAE business modernisation studio showcasing multi-agent AI systems, AI-powered kiosks, brand reinvention, sustainable packaging, web development, and AI chatbots.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
